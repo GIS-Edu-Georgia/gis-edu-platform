@@ -1,0 +1,61 @@
+---
+import type { Locale, Localized } from '../i18n';
+import { useTranslations } from '../i18n';
+import { MAP, contourPath, project } from '../lib/contours';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+
+const levels = [0.14, 0.22, 0.3, 0.38, 0.46, 0.54, 0.62, 0.7, 0.78, 0.86, 0.94];
+const cities: Record<string, { at: [number, number]; name: Localized; major?: boolean }> = {
+  batumi: { at: [41.64, 41.65], name: { ka: 'ბათუმი', en: 'Batumi' }, major: true },
+  zugdidi: { at: [41.87, 42.51], name: { ka: 'ზუგდიდი', en: 'Zugdidi' } },
+  kutaisi: { at: [42.7, 42.27], name: { ka: 'ქუთაისი', en: 'Kutaisi' }, major: true },
+  mestia: { at: [42.73, 43.05], name: { ka: 'მესტია', en: 'Mestia' } },
+  akhaltsikhe: { at: [42.99, 41.64], name: { ka: 'ახალციხე', en: 'Akhaltsikhe' } },
+  gori: { at: [44.11, 41.98], name: { ka: 'გორი', en: 'Gori' } },
+  tbilisi: { at: [44.79, 41.72], name: { ka: 'თბილისი', en: 'Tbilisi' }, major: true },
+  telavi: { at: [45.47, 41.92], name: { ka: 'თელავი', en: 'Telavi' } },
+};
+const edges = [
+  ['batumi', 'kutaisi'], ['zugdidi', 'kutaisi'], ['zugdidi', 'mestia'], ['batumi', 'akhaltsikhe'],
+  ['kutaisi', 'gori'], ['akhaltsikhe', 'gori'], ['gori', 'tbilisi'], ['tbilisi', 'telavi'],
+] as const;
+const xy = (id: string) => project(...cities[id]!.at);
+const meridians = [42, 43, 44, 45, 46];
+const parallels = [41, 42, 43];
+---
+<figure class="hero-map">
+  <svg viewBox={`0 0 ${MAP.width} ${MAP.height}`} role="img" aria-label={t.home.mapAlt}>
+    <g class="map-contours">
+      {levels.map((level, i) => <path d={contourPath(level)} class={i % 4 === 3 ? 'index' : undefined} />)}
+    </g>
+    <g class="map-graticule">
+      {meridians.map((lon) => {
+        const [x] = project(lon, MAP.south);
+        return (<><line x1={x} y1="0" x2={x} y2={MAP.height} /><text x={x + 4} y={MAP.height - 8}>{lon}°E</text></>);
+      })}
+      {parallels.map((lat) => {
+        const [, y] = project(MAP.west, lat);
+        return (<><line x1="0" y1={y} x2={MAP.width} y2={y} /><text x="8" y={y - 5}>{lat}°N</text></>);
+      })}
+    </g>
+    <g class="map-network">
+      {edges.map(([a, b]) => <line x1={xy(a)[0]} y1={xy(a)[1]} x2={xy(b)[0]} y2={xy(b)[1]} />)}
+    </g>
+    <g class="map-cities">
+      {Object.entries(cities).map(([id, city]) => {
+        const [x, y] = xy(id);
+        return (
+          <g>
+            {city.major && <circle cx={x} cy={y} r="11" class="ring" />}
+            <circle cx={x} cy={y} r={city.major ? 5 : 3.5} />
+            <text x={x} y={y - (city.major ? 18 : 11)} text-anchor="middle">{city.name[locale]}</text>
+          </g>
+        );
+      })}
+    </g>
+  </svg>
+  <figcaption>{t.home.mapCaption}</figcaption>
+</figure>

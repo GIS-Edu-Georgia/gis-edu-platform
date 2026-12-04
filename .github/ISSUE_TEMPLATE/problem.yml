@@ -1,0 +1,9 @@
+name: შეცდომა ან თარგმანი / Bug or translation fix
+description: Something broken, outdated or badly translated
+labels: [bug]
+body:
+  - type: input
+    attributes: { label: გვერდის მისამართი / Page address }
+  - type: textarea
+    attributes: { label: რა არის გასასწორებელი / What should be fixed }
+    validations: { required: true }

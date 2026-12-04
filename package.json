@@ -1,0 +1,30 @@
+{
+  "name": "gis-edu-platform",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "GIS-Edu-Georgia: Open Geospatial Learning & Innovation",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "test:links": "node scripts/check-links.mjs",
+    "test:links:external": "node scripts/check-links.mjs --external",
+    "setup:old-cpu": "node scripts/use-wasm-compiler.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "@fontsource-variable/noto-sans-georgian": "^5.3.0",
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
+  }
+}

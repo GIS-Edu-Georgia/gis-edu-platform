@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import EcosystemCard from '../../components/EcosystemCard.astro';
+import ExternalLink from '../../components/ExternalLink.astro';
+import Logo from '../../components/Logo.astro';
+import { localePaths, useTranslations, type Locale } from '../../i18n';
+import { ecosystem, ecosystemGroup } from '../../data/ecosystem';
+
+export const getStaticPaths = localePaths;
+const { locale } = Astro.props as { locale: Locale };
+const t = useTranslations(locale);
+const byId = (id: string) => ecosystem.find((e) => e.id === id)!;
+const nodes = [
+  { role: t.ecosystem.diagramCommunity, item: byId('qgis-ge') },
+  { role: t.ecosystem.diagramTools, item: byId('qgis-plugins') },
+  { role: t.ecosystem.diagramLearn, item: byId('edu-org') },
+  { role: t.ecosystem.diagramCode, item: byId('gis-ge-org') },
+];
+const groups = [
+  { id: 'primary', title: t.ecosystem.primaryTitle, columns: 'grid-2' },
+  { id: 'education', title: t.ecosystem.educationTitle, columns: 'grid-3' },
+  { id: 'tools', title: t.ecosystem.toolsTitle, columns: 'grid-4' },
+] as const;
+---
+<Base locale={locale} route="ecosystem" title={t.ecosystem.title} description={t.ecosystem.lead}>
+  <PageHeader title={t.ecosystem.title} lead={t.ecosystem.lead} />
+  <section class="section" aria-labelledby="diagram-title">
+    <div class="container">
+      <h2 id="diagram-title">{t.ecosystem.diagramTitle}</h2>
+      <div class="network">
+        <div class="network-hub"><Logo /><strong>{t.meta.siteName}</strong></div>
+        <ul>
+          {nodes.map((node) => (
+            <li><span class="small">{node.role}</span><ExternalLink href={node.item.url} locale={locale}>{node.item.title[locale]}</ExternalLink></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+  {groups.map((group, i) => (
+    <section class:list={['section', { 'section-alt': i % 2 === 0 }]} aria-labelledby={`${group.id}-title`}>
+      <div class="container">
+        <h2 id={`${group.id}-title`}>{group.title}</h2>
+        <div class={`grid ${group.columns}`}>{ecosystemGroup(group.id).map((item) => <EcosystemCard item={item} locale={locale} />)}</div>
+        {group.id === 'primary' && <p class="notice">{t.ecosystem.note}</p>}
+      </div>
+    </section>
+  ))}
+</Base>

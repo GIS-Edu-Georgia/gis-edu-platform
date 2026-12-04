@@ -1,0 +1,34 @@
+---
+import { locales, url, useTranslations, type Locale } from '../i18n';
+import type { Course } from '../data/courses';
+import ExternalLink from './ExternalLink.astro';
+import StatusBadge from './StatusBadge.astro';
+
+interface Props { course: Course; locale: Locale; heading?: 'h2' | 'h3' }
+const { course, locale, heading: Heading = 'h3' } = Astro.props;
+const t = useTranslations(locale);
+// Search matches both languages, so "postgis" or a Georgian word works on either site.
+const search = locales
+  .flatMap((l) => [course.title[l], course.description[l], ...course.topics[l], ...course.areas.map((a) => useTranslations(l).topicArea[a])])
+  .join(' ')
+  .toLowerCase();
+const detail = url(locale, `courses/${course.id}`);
+---
+<article class={`card course-card is-${course.status}`} data-filter-item data-status={course.status} data-level={course.level} data-area={course.areas.join(' ')} data-search={search}>
+  <div class="card-meta">
+    <StatusBadge status={course.status} locale={locale} />
+    <span class="tag">{t.level[course.level]}</span>
+  </div>
+  <Heading class="card-title"><a href={detail}>{course.title[locale]}</a></Heading>
+  <p class="muted">{course.description[locale]}</p>
+  <ul class="chips">{course.areas.map((area) => <li>{t.topicArea[area]}</li>)}</ul>
+  <div class="card-links">
+    <a href={detail} aria-label={`${t.ui.details}: ${course.title[locale]}`}>{t.ui.details}</a>
+    {course.status === 'available' && (
+      <>
+        <ExternalLink href={course.website} locale={locale}>{t.ui.website}</ExternalLink>
+        <ExternalLink href={course.repository} locale={locale}>{t.ui.repository}</ExternalLink>
+      </>
+    )}
+  </div>
+</article>

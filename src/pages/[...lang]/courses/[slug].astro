@@ -1,0 +1,87 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import StatusBadge from '../../../components/StatusBadge.astro';
+import ExternalLink from '../../../components/ExternalLink.astro';
+import { localePaths, url, useTranslations, type Locale } from '../../../i18n';
+import { courseById, courses, type Course } from '../../../data/courses';
+import { learningPaths } from '../../../data/paths';
+import { site } from '../../../config/site';
+
+export const getStaticPaths = () =>
+  localePaths().flatMap((entry) =>
+    courses.map((course) => ({ params: { ...entry.params, slug: course.id }, props: { ...entry.props, course } })),
+  );
+const { locale, course } = Astro.props as { locale: Locale; course: Course };
+const t = useTranslations(locale);
+const inPaths = learningPaths.filter((p) => p.steps.some((s) => s.course === course.id));
+const jsonLd = course.status === 'available' ? {
+  '@context': 'https://schema.org',
+  '@type': 'Course',
+  name: course.title[locale],
+  description: course.description[locale],
+  url: course.website,
+  provider: { '@type': 'Organization', name: site.name, url: site.organization },
+} : undefined;
+---
+<Base locale={locale} route={`courses/${course.id}`} title={course.title[locale]} description={course.description[locale]} jsonLd={jsonLd}>
+  <PageHeader title={course.title[locale]} lead={course.description[locale]}>
+    <nav slot="above" class="breadcrumb" aria-label={t.ui.breadcrumb}>
+      <ol>
+        <li><a href={url(locale)}>{t.ui.home}</a></li>
+        <li><a href={url(locale, 'courses')}>{t.nav.courses}</a></li>
+        <li aria-current="page">{course.title[locale]}</li>
+      </ol>
+    </nav>
+    <div class="card-meta"><StatusBadge status={course.status} locale={locale} /><span class="tag">{t.level[course.level]}</span></div>
+    {course.status === 'available' ? (
+      <div class="actions">
+        <ExternalLink class="button button-primary" href={course.website} locale={locale}>{t.courses.open}</ExternalLink>
+        <ExternalLink class="button" href={course.repository} locale={locale}>{t.ui.repository}</ExternalLink>
+        {course.book && <ExternalLink class="button" href={course.book} locale={locale}>{t.courses.download}</ExternalLink>}
+      </div>
+    ) : (
+      <p class="notice">{t.courses.notYet} <a href={url(locale, 'community')}>{t.nav.community}</a></p>
+    )}
+  </PageHeader>
+
+  <section class="section">
+    <div class="container detail-grid">
+      <div class="prose">
+        <h2>{course.status === 'available' ? t.courses.topics : t.courses.plannedTopics}</h2>
+        <ol class="topic-list">{course.topics[locale].map((topic) => <li>{topic}</li>)}</ol>
+        <h2>{t.courses.prerequisites}</h2>
+        <ul>{course.prerequisites[locale].map((item) => <li>{item}</li>)}</ul>
+        {course.requires && (
+          <>
+            <h2>{t.courses.requiredCourses}</h2>
+            <ul>{course.requires.map((id) => {
+              const other = courseById(id);
+              return <li><a href={url(locale, `courses/${id}`)}>{other.title[locale]}</a> <StatusBadge status={other.status} locale={locale} /></li>;
+            })}</ul>
+          </>
+        )}
+      </div>
+      <aside class="card facts">
+        <dl>
+          <dt>{t.courses.status}</dt><dd>{t.statusLong[course.status]}</dd>
+          <dt>{t.courses.level}</dt><dd>{t.level[course.level]}</dd>
+          {course.status === 'available' && (
+            <>
+              <dt>{t.courses.format}</dt><dd>{course.format[locale]}</dd>
+              <dt>{t.courses.materialsLanguage}</dt><dd>{course.materialsLanguage[locale]}</dd>
+              {course.license && (<><dt>{t.courses.license}</dt><dd>{course.license[locale]}</dd></>)}
+            </>
+          )}
+          {inPaths.length > 0 && (
+            <>
+              <dt>{t.courses.inPaths}</dt>
+              <dd><ul>{inPaths.map((p) => <li><a href={url(locale, `paths#${p.id}`)}>{p.title[locale]}</a></li>)}</ul></dd>
+            </>
+          )}
+        </dl>
+        <a href={url(locale, 'courses')}>{t.courses.backToCatalog}</a>
+      </aside>
+    </div>
+  </section>
+</Base>

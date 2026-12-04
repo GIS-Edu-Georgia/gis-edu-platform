@@ -1,0 +1,113 @@
+---
+import Base from '../../layouts/Base.astro';
+import HeroMap from '../../components/HeroMap.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import CourseCard from '../../components/CourseCard.astro';
+import PathCard from '../../components/PathCard.astro';
+import EcosystemCard from '../../components/EcosystemCard.astro';
+import ResourceCard from '../../components/ResourceCard.astro';
+import Contribute from '../../components/Contribute.astro';
+import ExternalLink from '../../components/ExternalLink.astro';
+import { localePaths, url, useTranslations, type Locale } from '../../i18n';
+import { courses } from '../../data/courses';
+import { learningPaths } from '../../data/paths';
+import { ecosystemGroup } from '../../data/ecosystem';
+import { resources } from '../../data/resources';
+import { updates } from '../../data/updates';
+import { site } from '../../config/site';
+
+export const getStaticPaths = localePaths;
+const { locale } = Astro.props as { locale: Locale };
+const t = useTranslations(locale);
+
+const featured = courses.filter((c) => c.featured);
+const stats = [
+  [courses.filter((c) => c.status === 'available').length, t.home.statAvailable],
+  [courses.filter((c) => c.status === 'planned').length, t.home.statPlanned],
+  [learningPaths.length, t.home.statPaths],
+  [resources.length, t.home.statResources],
+] as const;
+const latest = [...updates].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4);
+const date = new Intl.DateTimeFormat(locale === 'ka' ? 'ka-GE' : 'en-GB', { dateStyle: 'long', timeZone: 'UTC' });
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'EducationalOrganization',
+  name: site.name,
+  description: t.meta.description,
+  url: new URL(url(locale), Astro.site).href,
+  sameAs: [site.organization],
+};
+---
+<Base locale={locale} route="" jsonLd={jsonLd}>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">{t.home.eyebrow}</p>
+        <h1>{t.home.heroTitle}</h1>
+        <p class="lead">{t.home.heroText}</p>
+        <div class="actions">
+          <a class="button button-primary" href={url(locale, 'courses')}>{t.home.ctaCourses}</a>
+          <a class="button" href={url(locale, 'resources')}>{t.home.ctaResources}</a>
+          <a class="button button-quiet" href={url(locale, 'community')}>{t.home.ctaCommunity}</a>
+        </div>
+      </div>
+      <HeroMap locale={locale} />
+    </div>
+    <div class="container">
+      <dl class="stats">
+        {stats.map(([value, label]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="featured-title">
+    <div class="container">
+      <SectionHeading id="featured-title" title={t.home.featuredTitle} text={t.home.featuredText} href={url(locale, 'courses')} linkLabel={t.home.allCourses} />
+      <div class="grid grid-2">{featured.map((course) => <CourseCard course={course} locale={locale} />)}</div>
+    </div>
+  </section>
+
+  <section class="section section-alt" aria-labelledby="paths-title">
+    <div class="container">
+      <SectionHeading id="paths-title" title={t.home.pathsTitle} text={t.home.pathsText} href={url(locale, 'paths')} linkLabel={t.home.allPaths} />
+      <div class="grid grid-5">{learningPaths.map((path, i) => <PathCard path={path} locale={locale} index={i} />)}</div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="ecosystem-title">
+    <div class="container">
+      <SectionHeading id="ecosystem-title" title={t.home.ecosystemTitle} text={t.home.ecosystemText} href={url(locale, 'ecosystem')} linkLabel={t.home.allEcosystem} />
+      <div class="grid grid-4">{ecosystemGroup('primary').map((item) => <EcosystemCard item={item} locale={locale} />)}</div>
+    </div>
+  </section>
+
+  <section class="section section-alt" aria-labelledby="resources-title">
+    <div class="container">
+      <SectionHeading id="resources-title" title={t.home.resourcesTitle} text={t.home.resourcesText} href={url(locale, 'resources')} linkLabel={t.home.allResources} />
+      <div class="grid grid-4">{resources.filter((r) => r.featured).slice(0, 8).map((r) => <ResourceCard resource={r} locale={locale} />)}</div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="updates-title">
+    <div class="container">
+      <SectionHeading id="updates-title" title={t.home.updatesTitle} text={t.home.updatesText} />
+      <ol class="updates">
+        {latest.map((update) => (
+          <li>
+            <time datetime={update.date}>{date.format(new Date(update.date))}</time>
+            <div>
+              <h3>
+                {update.link.startsWith('https://')
+                  ? <ExternalLink href={update.link} locale={locale}>{update.title[locale]}</ExternalLink>
+                  : <a href={url(locale, update.link)}>{update.title[locale]}</a>}
+              </h3>
+              <p class="muted">{update.text[locale]}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <Contribute locale={locale} />
+</Base>

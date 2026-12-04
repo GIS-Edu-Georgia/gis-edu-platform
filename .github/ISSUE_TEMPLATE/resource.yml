@@ -1,0 +1,10 @@
+name: რესურსის შემოთავაზება / Suggest a resource
+description: New link for the resource directory
+labels: [enhancement]
+body:
+  - type: input
+    attributes: { label: ბმული / URL }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: რატომ არის სასარგებლო / Why it is useful }
+    validations: { required: true }

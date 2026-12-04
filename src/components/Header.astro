@@ -1,0 +1,42 @@
+---
+import { locales, localeNames, htmlLang, url, useTranslations, type Locale } from '../i18n';
+import { navigation } from '../data/navigation';
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+
+interface Props { locale: Locale; route: string }
+const { locale, route } = Astro.props;
+const t = useTranslations(locale);
+const isCurrent = (item: string) => (item === '' ? route === '' : route === item || route.startsWith(`${item}/`));
+---
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href={url(locale)}>
+      <Logo />
+      <span class="brand-text"><strong>{t.meta.siteName}</strong><small>{t.meta.subtitle}</small></span>
+    </a>
+
+    <nav id="site-nav" class="site-nav" aria-label={t.ui.mainNavigation}>
+      <ul>
+        {navigation.map((item) => (
+          <li><a href={url(locale, item.route)} aria-current={isCurrent(item.route) ? (route === item.route ? 'page' : 'true') : undefined}>{t.nav[item.key]}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="header-tools">
+      <div class="lang-switch" role="group" aria-label={t.ui.language}>
+        {locales.map((code) => (
+          <a href={url(code, route)} hreflang={htmlLang[code]} lang={htmlLang[code]} data-lang-link aria-current={code === locale ? 'true' : undefined}>{localeNames[code]}</a>
+        ))}
+      </div>
+      <button type="button" class="icon-button" data-theme-toggle data-to-light={t.ui.themeToLight} data-to-dark={t.ui.themeToDark} aria-label={t.ui.themeToDark}>
+        <Icon name="moon" class="when-light" />
+        <Icon name="sun" class="when-dark" />
+      </button>
+      <button type="button" class="icon-button menu-button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label={t.ui.menu} data-open-label={t.ui.menu} data-close-label={t.ui.closeMenu}>
+        <Icon name="menu" />
+      </button>
+    </div>
+  </div>
+</header>

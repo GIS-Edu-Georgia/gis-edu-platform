@@ -1,0 +1,29 @@
+---
+import { format, url, useTranslations, type Locale } from '../i18n';
+import type { LearningPath } from '../data/paths';
+import { courseById } from '../data/courses';
+import StatusBadge from './StatusBadge.astro';
+
+interface Props { path: LearningPath; locale: Locale }
+const { path, locale } = Astro.props;
+const t = useTranslations(locale);
+---
+<ol class="timeline">
+  {path.steps.map((step, i) => {
+    const course = courseById(step.course);
+    return (
+      <li class={`is-${course.status}`}>
+        <span class="timeline-node" aria-hidden="true">{i + 1}</span>
+        <div class="timeline-body">
+          <p class="small">{format(t.paths.step, { n: i + 1 })}{step.optional && ` · ${t.paths.optional}`}</p>
+          <h4><a href={url(locale, `courses/${course.id}`)}>{course.title[locale]}</a></h4>
+          <p class="muted">{step.note[locale]}</p>
+          <div class="card-meta"><StatusBadge status={course.status} locale={locale} /><span class="tag">{t.level[course.level]}</span></div>
+          {course.requires && (
+            <p class="small">{t.courses.requiredCourses}: {course.requires.map((id) => courseById(id).title[locale]).join(', ')}</p>
+          )}
+        </div>
+      </li>
+    );
+  })}
+</ol>

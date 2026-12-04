@@ -1,0 +1,10 @@
+name: კურსის იდეა ან მონაწილეობა / Course proposal or help
+description: Help with a planned course or propose a new one
+labels: [enhancement]
+body:
+  - type: input
+    attributes: { label: კურსი / Course }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: რით გსურს დახმარება / How you would like to help }
+    validations: { required: true }

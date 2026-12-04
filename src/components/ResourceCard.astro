@@ -1,0 +1,16 @@
+---
+import { locales, useTranslations, type Locale } from '../i18n';
+import { resourceCategories, type Resource } from '../data/resources';
+import ExternalLink from './ExternalLink.astro';
+
+interface Props { resource: Resource; locale: Locale; heading?: 'h3' | 'h4' }
+const { resource, locale, heading: Heading = 'h3' } = Astro.props;
+const t = useTranslations(locale);
+const language = { en: t.resources.contentEnglish, ka: t.resources.contentGeorgian, both: t.resources.contentBoth };
+const search = [...locales.flatMap((l) => [resource.title[l], resource.description[l], resourceCategories[resource.category][l]]), resource.url].join(' ').toLowerCase();
+---
+<article class="card resource-card" data-filter-item data-category={resource.category} data-search={search}>
+  <Heading class="card-title"><ExternalLink href={resource.url} locale={locale} class="stretched">{resource.title[locale]}</ExternalLink></Heading>
+  <p class="muted">{resource.description[locale]}</p>
+  <p class="resource-meta"><span class="host">{new URL(resource.url).hostname.replace(/^www\./, '')}</span><span>{language[resource.content]}</span></p>
+</article>

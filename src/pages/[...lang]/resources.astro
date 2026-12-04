@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import ResourceCard from '../../components/ResourceCard.astro';
+import ExternalLink from '../../components/ExternalLink.astro';
+import { format, localePaths, useTranslations, type Locale } from '../../i18n';
+import { resourceCategories, resources, type ResourceCategory } from '../../data/resources';
+import { ecosystem } from '../../data/ecosystem';
+import { courses, type AvailableCourse } from '../../data/courses';
+import { site } from '../../config/site';
+
+export const getStaticPaths = localePaths;
+const { locale } = Astro.props as { locale: Locale };
+const t = useTranslations(locale);
+const categories = Object.keys(resourceCategories) as ResourceCategory[];
+// GitHub educational repositories come from the course and ecosystem data, so they are not listed twice.
+const repositories = [
+  ...courses.filter((c): c is AvailableCourse => c.status === 'available').map((c) => ({ url: c.repository, title: c.title[locale] })),
+  ...ecosystem.filter((e) => e.id === 'edu-org' || e.id === 'gis-ge-org').map((e) => ({ url: e.url, title: e.title[locale] })),
+];
+---
+<Base locale={locale} route="resources" title={t.resources.title} description={t.resources.lead}>
+  <PageHeader title={t.resources.title} lead={t.resources.lead} />
+  <section class="section">
+    <div class="container">
+      <form class="filters" data-filter-form role="search">
+        <label class="field field-wide"><span>{t.resources.searchLabel}</span><input type="search" name="q" placeholder={t.resources.searchPlaceholder} autocomplete="off" /></label>
+        <label class="field"><span>{t.resources.category}</span>
+          <select name="category">
+            <option value="">{t.ui.all}</option>
+            {categories.map((c) => <option value={c}>{resourceCategories[c][locale]}</option>)}
+          </select>
+        </label>
+        <button type="reset" class="button">{t.courses.reset}</button>
+      </form>
+      <p class="result-count" aria-live="polite" data-filter-count data-template={t.resources.resultsCount}>{format(t.resources.resultsCount, { count: resources.length })}</p>
+      {categories.map((category) => (
+        <section class="resource-group" data-filter-group aria-labelledby={`cat-${category}`}>
+          <h2 id={`cat-${category}`}>{resourceCategories[category][locale]}</h2>
+          <div class="grid grid-3">{resources.filter((r) => r.category === category).map((r) => <ResourceCard resource={r} locale={locale} />)}</div>
+        </section>
+      ))}
+      <p class="empty" data-filter-empty hidden>{t.resources.empty}</p>
+
+      <section class="resource-group" aria-labelledby="repos-title">
+        <h2 id="repos-title">{t.ecosystem.educationTitle}</h2>
+        <ul class="link-list">
+          {repositories.map((r) => <li><ExternalLink href={r.url} locale={locale}>{r.title}</ExternalLink> <span class="host">{r.url.replace('https://', '')}</span></li>)}
+        </ul>
+        <p><ExternalLink class="button" href={`${site.repository}/issues/new?template=resource.yml`} locale={locale}>{t.resources.suggest}</ExternalLink></p>
+      </section>
+    </div>
+  </section>
+  <script>
+    import '../../scripts/filter';
+  </script>
+</Base>

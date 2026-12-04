@@ -1,0 +1,53 @@
+---
+// GitHub Pages serves this one file for every unknown address, so it holds both
+// languages and shows the one matching the requested URL.
+import '@fontsource-variable/noto-sans-georgian/wght.css';
+import '../styles/global.css';
+import ThemeScript from '../components/ThemeScript.astro';
+import Logo from '../components/Logo.astro';
+import { asset, htmlLang, localeNames, locales, url, useTranslations } from '../i18n';
+const enPrefix = url('en');
+---
+<!doctype html>
+<html lang="ka">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f6f1" />
+    <meta name="robots" content="noindex" />
+    <ThemeScript />
+    <title>404 · GIS-Edu-Georgia</title>
+    <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
+  </head>
+  <body class="not-found">
+    <main>
+      {locales.map((locale) => {
+        const t = useTranslations(locale);
+        const other = locales.find((l) => l !== locale)!;
+        return (
+          <div class="not-found-box" lang={htmlLang[locale]} data-locale={locale} data-title={`${t.notFound.title} · ${t.meta.siteName}`} hidden={locale !== 'ka'}>
+            <Logo />
+            <p class="not-found-code">404</p>
+            <h1>{t.notFound.title}</h1>
+            <p class="muted">{t.notFound.text}</p>
+            <div class="actions">
+              <a class="button button-primary" href={url(locale)}>{t.notFound.home}</a>
+              <a class="button" href={url(locale, 'courses')}>{t.notFound.courses}</a>
+            </div>
+            <p><button type="button" class="link-button" data-switch={other} lang={htmlLang[other]}>{localeNames[other]}</button></p>
+          </div>
+        );
+      })}
+    </main>
+    <script is:inline define:vars={{ enPrefix }}>
+      const show = (locale) => {
+        for (const box of document.querySelectorAll('[data-locale]')) {
+          box.hidden = box.dataset.locale !== locale;
+          if (!box.hidden) { document.title = box.dataset.title; document.documentElement.lang = locale; }
+        }
+      };
+      show(location.pathname.startsWith(enPrefix) ? 'en' : 'ka');
+      for (const button of document.querySelectorAll('[data-switch]')) button.addEventListener('click', () => show(button.dataset.switch));
+    </script>
+  </body>
+</html>

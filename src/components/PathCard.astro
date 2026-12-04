@@ -1,0 +1,19 @@
+---
+import { format, url, useTranslations, type Locale } from '../i18n';
+import { availability, type LearningPath } from '../data/paths';
+import { courseById } from '../data/courses';
+
+interface Props { path: LearningPath; locale: Locale; index: number }
+const { path, locale, index } = Astro.props;
+const t = useTranslations(locale);
+const stats = availability(path);
+---
+<article class="card path-card">
+  <p class="path-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</p>
+  <h3 class="card-title"><a href={url(locale, `paths#${path.id}`)}>{path.title[locale]}</a></h3>
+  <p class="muted">{path.summary[locale]}</p>
+  <div class="route-line" aria-hidden="true">
+    {path.steps.map((step) => <span class={courseById(step.course).status} />)}
+  </div>
+  <p class="small">{format(t.paths.availability, stats)}</p>
+</article>

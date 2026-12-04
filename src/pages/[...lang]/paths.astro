@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import PathTimeline from '../../components/PathTimeline.astro';
+import ExternalLink from '../../components/ExternalLink.astro';
+import { format, localePaths, useTranslations, type Locale } from '../../i18n';
+import { availability, learningPaths } from '../../data/paths';
+import { resourceById } from '../../data/resources';
+
+export const getStaticPaths = localePaths;
+const { locale } = Astro.props as { locale: Locale };
+const t = useTranslations(locale);
+---
+<Base locale={locale} route="paths" title={t.paths.title} description={t.paths.lead}>
+  <PageHeader title={t.paths.title} lead={t.paths.lead}>
+    <ul class="jump-list">{learningPaths.map((p) => <li><a href={`#${p.id}`}>{p.title[locale]}</a></li>)}</ul>
+  </PageHeader>
+  {learningPaths.map((path, i) => (
+    <section class:list={['section', { 'section-alt': i % 2 === 1 }]} id={path.id} aria-labelledby={`${path.id}-title`}>
+      <div class="container path-layout">
+        <div class="path-intro">
+          <p class="path-number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</p>
+          <h2 id={`${path.id}-title`}>{path.title[locale]}</h2>
+          <p class="lead">{path.summary[locale]}</p>
+          <p class="tag">{format(t.paths.availability, availability(path))}</p>
+          <dl class="path-facts">
+            <dt>{t.paths.audience}</dt><dd>{path.audience[locale]}</dd>
+            <dt>{t.paths.outcome}</dt><dd>{path.outcome[locale]}</dd>
+            <dt>{t.paths.prerequisites}</dt><dd>{path.prerequisites[locale]}</dd>
+          </dl>
+          <h3>{t.paths.meanwhile}</h3>
+          <ul class="link-list">
+            {path.meanwhile.map((id) => {
+              const resource = resourceById(id);
+              return <li><ExternalLink href={resource.url} locale={locale}>{resource.title[locale]}</ExternalLink></li>;
+            })}
+          </ul>
+        </div>
+        <div>
+          <h3>{t.paths.order}</h3>
+          <PathTimeline path={path} locale={locale} />
+        </div>
+      </div>
+    </section>
+  ))}
+</Base>

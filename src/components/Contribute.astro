@@ -1,0 +1,21 @@
+---
+import { url, useTranslations, type Locale } from '../i18n';
+import { site } from '../config/site';
+import ExternalLink from './ExternalLink.astro';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+---
+<section class="section" aria-labelledby="contribute-title">
+  <div class="container">
+    <div class="contribute">
+      <h2 id="contribute-title">{t.home.contributeTitle}</h2>
+      <p>{t.home.contributeText}</p>
+      <div class="actions">
+        <a class="button button-primary" href={url(locale, 'community')}>{t.home.contributeCta}</a>
+        <ExternalLink class="button" href={site.repository} locale={locale}>{t.home.sourceCta}</ExternalLink>
+      </div>
+    </div>
+  </div>
+</section>

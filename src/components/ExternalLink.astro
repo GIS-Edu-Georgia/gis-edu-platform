@@ -1,0 +1,10 @@
+---
+import type { Locale } from '../i18n';
+import { useTranslations } from '../i18n';
+import Icon from './Icon.astro';
+
+interface Props { href: string; locale: Locale; class?: string; icon?: boolean }
+const { href, locale, class: className, icon = true } = Astro.props;
+const t = useTranslations(locale);
+---
+<a href={href} class={className} target="_blank" rel="noopener noreferrer"><slot />{icon && <Icon name="external" size={15} class="ext-icon" />}<span class="sr-only"> ({t.ui.opensInNewTab})</span></a>

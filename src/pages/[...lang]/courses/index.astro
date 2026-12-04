@@ -1,0 +1,45 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import CourseCard from '../../../components/CourseCard.astro';
+import { format, localePaths, useTranslations, type Dictionary, type Locale } from '../../../i18n';
+import { courses } from '../../../data/courses';
+
+export const getStaticPaths = localePaths;
+const { locale } = Astro.props as { locale: Locale };
+const t = useTranslations(locale);
+
+const select = (name: string, label: string, options: Record<string, string>) => ({ name, label, options: Object.entries(options) });
+const filters = [
+  select('status', t.courses.filterStatus, t.status satisfies Dictionary['status']),
+  select('level', t.courses.filterLevel, t.level),
+  select('area', t.courses.filterArea, t.topicArea),
+];
+const sorted = [...courses].sort((a, b) => Number(a.status !== 'available') - Number(b.status !== 'available'));
+---
+<Base locale={locale} route="courses" title={t.courses.title} description={t.courses.lead}>
+  <PageHeader title={t.courses.title} lead={t.courses.lead} />
+  <section class="section">
+    <div class="container">
+      <form class="filters" data-filter-form role="search">
+        <label class="field field-wide"><span>{t.courses.searchLabel}</span><input type="search" name="q" placeholder={t.courses.searchPlaceholder} autocomplete="off" /></label>
+        {filters.map((filter) => (
+          <label class="field"><span>{filter.label}</span>
+            <select name={filter.name}>
+              <option value="">{t.ui.all}</option>
+              {filter.options.map(([value, text]) => <option value={value}>{text}</option>)}
+            </select>
+          </label>
+        ))}
+        <button type="reset" class="button">{t.courses.reset}</button>
+      </form>
+      <p class="result-count" aria-live="polite" data-filter-count data-template={t.courses.resultsCount}>{format(t.courses.resultsCount, { count: courses.length })}</p>
+      <h2 class="sr-only">{t.courses.title}</h2>
+      <div class="grid grid-3">{sorted.map((course) => <CourseCard course={course} locale={locale} />)}</div>
+      <p class="empty" data-filter-empty hidden>{t.courses.empty}</p>
+    </div>
+  </section>
+  <script>
+    import '../../../scripts/filter';
+  </script>
+</Base>

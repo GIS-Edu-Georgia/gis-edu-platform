@@ -1,0 +1,19 @@
+---
+export type IconName = 'globe' | 'plugin' | 'cap' | 'code' | 'book' | 'tool' | 'external' | 'sun' | 'moon' | 'menu' | 'arrow';
+interface Props { name: IconName; size?: number; class?: string }
+const { name, size = 20, class: className } = Astro.props;
+const paths: Record<IconName, string> = {
+  globe: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM3 12h18M12 3c2.5 2.4 3.8 5.4 3.8 9S14.5 18.600 12 21c-2.500-2.400-3.800-5.400-3.800-9S9.500 5.400 12 3Z',
+  plugin: 'M9 3v5M15 3v5M6 8h12v4a6 6 0 0 1-12 0V8ZM12 18v3',
+  cap: 'M2 9l10-5 10 5-10 5L2 9ZM6 11.500V16c3.500 3 8.500 3 12 0v-4.500M22 9v6',
+  code: 'M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16',
+  book: 'M4 5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2V5ZM4 20a2 2 0 0 0 2 1h14v-3',
+  tool: 'M14.500 6.500a4 4 0 0 0-5.300 5.300L3 18l3 3 6.200-6.200a4 4 0 0 0 5.300-5.300L15 12l-3-3 2.500-2.500Z',
+  external: 'M7 17L17 7M9 7h8v8',
+  sun: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500L19 19M19 5l-1.500 1.500M6.500 17.500L5 19',
+  moon: 'M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500Z',
+  menu: 'M4 7h16M4 12h16M4 17h16',
+  arrow: 'M5 12h14M13 6l6 6-6 6',
+};
+---
+<svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d={paths[name]} /></svg>

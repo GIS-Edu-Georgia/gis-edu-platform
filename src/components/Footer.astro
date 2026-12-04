@@ -1,0 +1,38 @@
+---
+import { url, useTranslations, type Locale } from '../i18n';
+import { navigation } from '../data/navigation';
+import { courses, type AvailableCourse } from '../data/courses';
+import { ecosystemGroup } from '../data/ecosystem';
+import { site } from '../config/site';
+import ExternalLink from './ExternalLink.astro';
+import Logo from './Logo.astro';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const available = courses.filter((c): c is AvailableCourse => c.status === 'available');
+---
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <p class="footer-brand"><Logo /><strong>{t.meta.siteName}</strong></p>
+      <p class="muted">{t.footer.tagline}</p>
+    </div>
+    <nav aria-label={t.ui.footerNavigation}>
+      <h2>{t.footer.platform}</h2>
+      <ul>{navigation.map((item) => <li><a href={url(locale, item.route)}>{t.nav[item.key]}</a></li>)}</ul>
+    </nav>
+    <div>
+      <h2>{t.footer.courses}</h2>
+      <ul>{available.map((c) => <li><a href={url(locale, `courses/${c.id}`)}>{c.title[locale]}</a></li>)}</ul>
+    </div>
+    <div>
+      <h2>{t.footer.ecosystem}</h2>
+      <ul>{ecosystemGroup('primary').map((e) => <li><ExternalLink href={e.url} locale={locale}>{e.title[locale]}</ExternalLink></li>)}</ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>{t.footer.license}</p>
+    <p><ExternalLink href={site.repository} locale={locale}>{t.footer.source}</ExternalLink></p>
+  </div>
+</footer>

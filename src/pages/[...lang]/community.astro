@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import EcosystemCard from '../../components/EcosystemCard.astro';
+import ExternalLink from '../../components/ExternalLink.astro';
+import { localePaths, useTranslations, type Locale } from '../../i18n';
+import { ecosystemGroup } from '../../data/ecosystem';
+import { site } from '../../config/site';
+
+export const getStaticPaths = localePaths;
+const { locale } = Astro.props as { locale: Locale };
+const t = useTranslations(locale);
+---
+<Base locale={locale} route="community" title={t.community.title} description={t.community.lead}>
+  <PageHeader title={t.community.title} lead={t.community.lead}>
+    <div class="actions">
+      <ExternalLink class="button button-primary" href={`${site.repository}/issues/new/choose`} locale={locale}>{t.community.openIssue}</ExternalLink>
+      <ExternalLink class="button" href={`${site.repository}/blob/main/CONTRIBUTING.md`} locale={locale}>{t.community.contributingGuide}</ExternalLink>
+    </div>
+  </PageHeader>
+  <section class="section" aria-labelledby="roles-title">
+    <div class="container">
+      <h2 id="roles-title">{t.community.rolesTitle}</h2>
+      <div class="grid grid-4">
+        {t.community.roles.map((role) => (
+          <article class="card" id={role.id}><h3 class="card-title">{role.title}</h3><ul class="bullets">{role.items.map((i) => <li>{i}</li>)}</ul></article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section section-alt" aria-labelledby="steps-title">
+    <div class="container">
+      <h2 id="steps-title">{t.community.stepsTitle}</h2>
+      <ol class="grid grid-4 steps">
+        {t.community.steps.map((step) => <li class="card"><h3 class="card-title">{step.title}</h3><p class="muted">{step.text}</p></li>)}
+      </ol>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="places-title">
+    <div class="container">
+      <h2 id="places-title">{t.community.placesTitle}</h2>
+      <div class="grid grid-4">{ecosystemGroup('primary').map((item) => <EcosystemCard item={item} locale={locale} />)}</div>
+    </div>
+  </section>
+</Base>

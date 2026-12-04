@@ -1,0 +1,16 @@
+---
+import type { Locale } from '../i18n';
+import type { EcosystemLink } from '../data/ecosystem';
+import ExternalLink from './ExternalLink.astro';
+import Icon from './Icon.astro';
+
+interface Props { item: EcosystemLink; locale: Locale; heading?: 'h3' | 'h4' }
+const { item, locale, heading: Heading = 'h3' } = Astro.props;
+const display = item.url.replace(/^https:\/\//, '').replace(/\/$/, '');
+---
+<article class="card eco-card">
+  <span class="eco-icon"><Icon name={item.icon} size={24} /></span>
+  <Heading class="card-title"><ExternalLink href={item.url} locale={locale} class="stretched">{item.title[locale]}</ExternalLink></Heading>
+  <p class="muted">{item.description[locale]}</p>
+  <p class="host">{display}</p>
+</article>

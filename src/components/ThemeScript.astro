@@ -1,0 +1,35 @@
+---
+import { site } from '../config/site';
+---
+<!-- Runs before first paint so the page never flashes the wrong theme. -->
+<script is:inline define:vars={{ key: site.themeStorageKey }}>
+  (() => {
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    const stored = () => { try { return localStorage.getItem(key); } catch { return null; } };
+    const apply = () => {
+      const saved = stored();
+      const theme = saved === 'light' || saved === 'dark' ? saved : media.matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = theme;
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0b1416' : '#f5f6f1');
+    };
+    apply();
+    document.documentElement.classList.add('js');
+    media.addEventListener('change', apply);
+    window.addEventListener('storage', apply);
+    window.addEventListener('pageshow', apply);
+    document.addEventListener('DOMContentLoaded', () => {
+      apply();
+      const button = document.querySelector('[data-theme-toggle]');
+      if (!button) return;
+      const label = () => button.setAttribute('aria-label', document.documentElement.dataset.theme === 'dark' ? button.dataset.toLight : button.dataset.toDark);
+      label();
+      new MutationObserver(label).observe(document.documentElement, { attributeFilter: ['data-theme'] });
+      button.addEventListener('click', () => {
+        const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem(key, next); } catch {}
+        document.documentElement.dataset.theme = next;
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'dark' ? '#0b1416' : '#f5f6f1');
+      });
+    });
+  })();
+</script>
