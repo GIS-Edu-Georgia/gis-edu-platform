@@ -1,8 +1,8 @@
 # GIS-Edu-Georgia
 
-**ღია გეოსივრცული სწავლება და ინოვაცია · Open Geospatial Learning & Innovation**
+**გეოსივრცითი ტექნოლოგიების პლატფორმა · Geospatial Technology Platform**
 
-Website: https://gis-edu-georgia.github.io/gis-edu-platform/ · [English version](https://gis-edu-georgia.github.io/gis-edu-platform/en/)
+Website: https://spatial.qgis.ge/ · [English version](https://spatial.qgis.ge/en/)
 
 ## ქართული მიმოხილვა
 
@@ -58,7 +58,7 @@ npm ci
 npm run dev
 ```
 
-Open http://localhost:4321/gis-edu-platform/.
+Open http://localhost:4321/.
 
 | Command | What it does |
 |---|---|
@@ -122,13 +122,13 @@ Interface text lives in `src/i18n/ka.ts` (the reference shape) and `src/i18n/en.
 
 First-time setup: **Settings → Pages → Build and deployment → Source: GitHub Actions**, then push to `main` or run the workflow by hand.
 
-The default address is `https://gis-edu-georgia.github.io/gis-edu-platform/`. No custom domain is configured. To add one, set it in **Settings → Pages**, create the DNS record, and re-run the workflow: the site address and base path are read from the Pages settings. For a local build with other values:
+The site is served at **https://spatial.qgis.ge/**. The domain is set in **Settings → Pages → Custom domain**; `qgis.ge` DNS is on Cloudflare, which proxies the record to GitHub Pages and provides HTTPS. The workflow reads the address and base path from the Pages settings. To move the site, change the setting and DNS, update the defaults in `astro.config.ts`, and re-run the workflow. For a local build with other values:
 
 ```bash
-SITE_URL=https://example.org BASE_PATH= npm run build
+SITE_URL=https://gis-edu-georgia.github.io BASE_PATH=/gis-edu-platform npm run build
 ```
 
-`robots.txt` is not included because search engines only read it from the root of a domain. Submit `sitemap-index.xml` in your search console instead.
+Search engines can be pointed at `sitemap-index.xml` from their search console.
 
 ## Contributing
 

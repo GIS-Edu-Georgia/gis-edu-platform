@@ -33,10 +33,10 @@ jobs:
       - run: npm run build
         env:
           SITE_URL: ${{ steps.pages.outputs.origin }}
-          BASE_PATH: ${{ github.event_name == 'pull_request' && '/gis-edu-platform' || steps.pages.outputs.base_path }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
       - run: npm run test:links
         env:
-          BASE_PATH: ${{ github.event_name == 'pull_request' && '/gis-edu-platform' || steps.pages.outputs.base_path }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5
         with:

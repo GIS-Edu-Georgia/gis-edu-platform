@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "GIS-Edu-Georgia: Open Geospatial Learning & Innovation",
+  "description": "GIS-Edu-Georgia: Geospatial Technology Platform",
   "license": "MIT",
   "engines": {
     "node": ">=22.12"

@@ -3,7 +3,7 @@ import type { Dictionary } from './ka';
 export const en: Dictionary = {
   meta: {
     siteName: 'GIS-Edu-Georgia',
-    subtitle: 'Open Geospatial Learning & Innovation',
+    subtitle: 'Geospatial Technology Platform',
     description:
       'An open educational platform in Georgia for learning GIS, QGIS, Python, geospatial programming, spatial databases and remote sensing.',
   },
