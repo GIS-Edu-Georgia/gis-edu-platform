@@ -26,7 +26,7 @@ const detail = url(locale, `courses/${course.id}`);
     <a href={detail} aria-label={`${t.ui.details}: ${course.title[locale]}`}>{t.ui.details}</a>
     {course.status === 'available' && (
       <>
-        <ExternalLink href={course.website} locale={locale}>{t.ui.website}</ExternalLink>
+        <ExternalLink href={(locale === 'en' && course.websiteEn) || course.website} locale={locale}>{t.ui.website}</ExternalLink>
         <ExternalLink href={course.repository} locale={locale}>{t.ui.repository}</ExternalLink>
       </>
     )}

@@ -28,6 +28,7 @@ export const learningPaths: LearningPath[] = [
     outcome: { ka: 'QGIS-ში დამოუკიდებლად მუშაობა და გასაგები რუკის მომზადება', en: 'Working independently in QGIS and producing a clear map' },
     prerequisites: { ka: 'კომპიუტერთან მუშაობის საბაზისო უნარები', en: 'Basic computer skills' },
     steps: [
+      { course: 'gis-fundamentals', note: { ka: 'თეორია და პირველი პრაქტიკა', en: 'Theory and first practice' } },
       { course: 'qgis-fundamentals', note: { ka: 'ინსტრუმენტი და ძირითადი ცნებები', en: 'The tool and the core concepts' } },
       { course: 'cartography', note: { ka: 'შედეგის წარმოდგენა რუკაზე', en: 'Presenting results on a map' } },
       { course: 'sql-postgis', optional: true, note: { ka: 'მონაცემების ორგანიზება ბაზაში', en: 'Organizing data in a database' } },
