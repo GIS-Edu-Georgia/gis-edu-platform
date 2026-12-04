@@ -22,7 +22,11 @@ export interface AvailableCourse extends CourseBase {
   status: 'available';
   repository: string;
   website: string;
+  /** English edition of the learning website, when it has its own address. */
+  websiteEn?: string;
   book?: string;
+  /** Additional downloadable files, such as several PDF editions. */
+  downloads?: { label: Localized; url: string }[];
   format: Localized;
   materialsLanguage: Localized;
   license?: Localized;
@@ -37,6 +41,35 @@ export interface PlannedCourse extends CourseBase {
 export type Course = AvailableCourse | PlannedCourse;
 
 export const courses: Course[] = [
+  {
+    id: 'gis-fundamentals',
+    status: 'available',
+    featured: true,
+    title: { ka: 'GIS-ის საფუძვლები', en: 'GIS Fundamentals' },
+    description: {
+      ka: 'GIS-ის საფუძვლების საბაზისო კურსი მოიცავს გეოსაინფორმაციო სისტემების თეორიულ და პრაქტიკულ საფუძვლებს: სივრცულ მონაცემებს, კოორდინატულ სისტემებს, კარტოგრაფიას, გეოდეზიურ საფუძვლებს, რასტრულ და ვექტორულ მონაცემებს, სივრცულ ანალიზსა და QGIS-ში მუშაობის საწყისებს.',
+      en: 'An introductory course covering the theoretical and practical foundations of Geographic Information Systems, including spatial data, coordinate reference systems, cartography, geodesy, raster and vector data, spatial analysis, and the fundamentals of working with QGIS.',
+    },
+    level: 'beginner',
+    areas: ['gis', 'cartography', 'data'],
+    topics: {
+      ka: ['GIS და QGIS-ში მუშაობის დაწყება', 'სივრცული, ვექტორული და რასტრული მონაცემები', 'გეოიდი, ელიფსოიდი და დათუმები', 'პროექციები და EPSG კოდები', 'ფორმატები და მონაცემთა შეგროვება', 'გეორეფერენცირება, დიგიტალიზაცია, ტოპოლოგია', 'ატრიბუტები და სივრცული ანალიზი', 'რელიეფი და კარტოგრაფია', 'ვებ-GIS და პროექტები'],
+      en: ['GIS and getting started with QGIS', 'Spatial, vector and raster data', 'Geoid, ellipsoid and datums', 'Projections and EPSG codes', 'Formats and data acquisition', 'Georeferencing, digitizing and topology', 'Attributes and spatial analysis', 'Terrain and cartography', 'Web GIS and projects'],
+    },
+    prerequisites: { ka: ['კომპიუტერთან მუშაობის საბაზისო უნარები'], en: ['Basic computer skills'] },
+    repository: 'https://github.com/GIS-Edu-Georgia/gis-basic-course',
+    website: 'https://gis-edu-georgia.github.io/gis-basic-course/',
+    websiteEn: 'https://gis-edu-georgia.github.io/gis-basic-course/en/',
+    downloads: [
+      { label: { ka: 'PDF წიგნი (ქართული)', en: 'PDF textbook (Georgian)' }, url: 'https://gis-edu-georgia.github.io/gis-basic-course/pdf/GIS_Basic_KA.pdf' },
+      { label: { ka: 'PDF წიგნი (ინგლისური)', en: 'PDF textbook (English)' }, url: 'https://gis-edu-georgia.github.io/gis-basic-course/pdf/GIS_Basic_EN.pdf' },
+      { label: { ka: 'საბეჭდი ვერსია (ქართული)', en: 'Print edition (Georgian)' }, url: 'https://gis-edu-georgia.github.io/gis-basic-course/pdf/GIS_Basic_KA_Print.pdf' },
+      { label: { ka: 'საბეჭდი ვერსია (ინგლისური)', en: 'Print edition (English)' }, url: 'https://gis-edu-georgia.github.io/gis-basic-course/pdf/GIS_Basic_EN_Print.pdf' },
+    ],
+    format: { ka: 'სამუშაო (draft) ვერსია: ონლაინ პრეზენტაციები, PDF წიგნი და სავარჯიშოები; რეცენზირება მიმდინარეობს', en: 'Draft edition: online slides, PDF textbook and exercises; awaiting review' },
+    materialsLanguage: { ka: 'ქართული და ინგლისური', en: 'Georgian and English' },
+    license: { ka: 'AGPL-3.0; სავარჯიშო მონაცემები ODbL და CC0', en: 'AGPL-3.0; training data ODbL and CC0' },
+  },
   {
     id: 'python-fundamentals',
     status: 'available',

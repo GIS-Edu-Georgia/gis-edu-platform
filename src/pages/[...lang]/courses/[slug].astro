@@ -14,13 +14,14 @@ export const getStaticPaths = () =>
   );
 const { locale, course } = Astro.props as { locale: Locale; course: Course };
 const t = useTranslations(locale);
+const website = course.status === 'available' ? ((locale === 'en' && course.websiteEn) || course.website) : undefined;
 const inPaths = learningPaths.filter((p) => p.steps.some((s) => s.course === course.id));
 const jsonLd = course.status === 'available' ? {
   '@context': 'https://schema.org',
   '@type': 'Course',
   name: course.title[locale],
   description: course.description[locale],
-  url: course.website,
+  url: website,
   provider: { '@type': 'Organization', name: site.name, url: site.organization },
 } : undefined;
 ---
@@ -36,9 +37,10 @@ const jsonLd = course.status === 'available' ? {
     <div class="card-meta"><StatusBadge status={course.status} locale={locale} /><span class="tag">{t.level[course.level]}</span></div>
     {course.status === 'available' ? (
       <div class="actions">
-        <ExternalLink class="button button-primary" href={course.website} locale={locale}>{t.courses.open}</ExternalLink>
+        <ExternalLink class="button button-primary" href={website!} locale={locale}>{t.courses.open}</ExternalLink>
         <ExternalLink class="button" href={course.repository} locale={locale}>{t.ui.repository}</ExternalLink>
         {course.book && <ExternalLink class="button" href={course.book} locale={locale}>{t.courses.download}</ExternalLink>}
+        {course.downloads?.map((file) => <ExternalLink class="button" href={file.url} locale={locale}>{file.label[locale]}</ExternalLink>)}
       </div>
     ) : (
       <p class="notice">{t.courses.notYet} <a href={url(locale, 'community')}>{t.nav.community}</a></p>
