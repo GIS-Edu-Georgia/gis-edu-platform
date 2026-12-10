@@ -37,6 +37,9 @@ export const ecosystem: EcosystemLink[] = [
   { id: 'gisday', group: 'education', icon: 'globe', url: 'https://gisday.qgis.ge/',
     title: same('GIS Day'),
     description: { ka: 'GIS Day-ის ონლაინ პრეზენტაციები და მასალები.', en: 'Online presentations and materials for GIS Day.' } },
+  { id: 'geoclass', group: 'education', icon: 'globe', url: 'https://geoclass.qgis.ge/',
+    title: same('GeoClass'),
+    description: { ka: 'გეოგრაფიის 18 უფასო საკლასო თამაში VI–IX კლასისთვის: მასწავლებელი აჩვენებს QR კოდს, მოსწავლეები ტელეფონიდან პასუხობენ, პასუხები რუკაზე ჩნდება.', en: '18 free classroom geography games for grades 6–9: the teacher shows a QR code, students answer on their phones, and the answers appear on a map.' } },
 
   { id: 'file-inspector', group: 'tools', icon: 'tool', url: 'https://github.com/GIS-GEORGIA/file-inspector',
     title: same('File Inspector'),
@@ -47,9 +50,6 @@ export const ecosystem: EcosystemLink[] = [
   { id: 'qgis-geogit', group: 'tools', icon: 'tool', url: 'https://github.com/GIS-GEORGIA/qgis-geogit',
     title: same('QGIS GeoGit'),
     description: { ka: 'QGIS პროექტების ვერსიების კონტროლი რუკაზე ცვლილებების ჩვენებით.', en: 'Version control for QGIS project folders with map diffs.' } },
-  { id: 'geoclass', group: 'tools', icon: 'tool', url: 'https://github.com/GIS-GEORGIA/geoclass',
-    title: same('GeoClass'),
-    description: { ka: 'საკლასო გეოგრაფიული თამაშები QR კოდით და ცოცხალი რუკით.', en: 'Classroom geography games with QR codes and live maps.' } },
 ];
 
 export const ecosystemGroup = (group: EcosystemGroup) => ecosystem.filter((item) => item.group === group);

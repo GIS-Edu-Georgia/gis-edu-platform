@@ -10,6 +10,9 @@ export interface Update {
 }
 
 export const updates: Update[] = [
+  { date: '2026-12-08', link: 'https://geoclass.qgis.ge/',
+    title: { ka: 'GeoClass GIS-Edu-Georgia-ში', en: 'GeoClass joins GIS-Edu-Georgia' },
+    text: { ka: 'გეოგრაფიის საკლასო თამაშები QR კოდით და ცოცხალი რუკით ახლა ამ ორგანიზაციის ნაწილია.', en: 'Classroom geography games with QR codes and live maps are now part of this organization.' } },
   { date: '2026-12-04', link: 'about',
     title: { ka: 'ამოქმედდა GIS-Edu-Georgia-ს პლატფორმა', en: 'The GIS-Edu-Georgia platform is launched' },
     text: { ka: 'კურსების კატალოგი, სასწავლო გზები და რესურსები ერთ ორენოვან საიტზე.', en: 'A course catalog, learning paths and resources on one bilingual site.' } },
