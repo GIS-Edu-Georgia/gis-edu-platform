@@ -136,7 +136,7 @@ export const courses: Course[] = [
   },
   {
     id: 'sql-postgis',
-    status: 'planned',
+    status: 'available',
     title: { ka: 'SQL და PostGIS', en: 'SQL and PostGIS' },
     description: {
       ka: 'რელაციური მონაცემთა ბაზები და სივრცული SQL: მოდელირება, მოთხოვნები, ინდექსები და QGIS-თან კავშირი.',
@@ -145,10 +145,22 @@ export const courses: Course[] = [
     level: 'intermediate',
     areas: ['data'],
     topics: {
-      ka: ['SQL-ის საფუძვლები', 'გეომეტრიის ტიპები', 'სივრცული მოთხოვნები', 'სივრცული ინდექსები', 'მონაცემთა იმპორტი', 'QGIS-ის დაკავშირება'],
-      en: ['SQL basics', 'Geometry types', 'Spatial queries', 'Spatial indexes', 'Data import', 'Connecting QGIS'],
+      ka: ['მონაცემთა ბაზები და სამუშაო გარემო', 'მონაცემების ჩატვირთვა PostGIS-ში', 'SQL-ის საფუძვლები', 'მალე: გეომეტრია, სივრცული მოთხოვნები, ინდექსები, QGIS და მართვა'],
+      en: ['Databases and the working environment', 'Loading data into PostGIS', 'SQL basics', 'Coming next: geometry, spatial queries, indexes, QGIS and administration'],
     },
     prerequisites: { ka: ['GIS-ის საბაზისო ცნებები'], en: ['Basic GIS concepts'] },
+    repository: 'https://github.com/GIS-Edu-Georgia/sql-postgis-course',
+    website: 'https://gis-edu-georgia.github.io/sql-postgis-course/',
+    websiteEn: 'https://gis-edu-georgia.github.io/sql-postgis-course/en/',
+    downloads: [
+      { label: { ka: 'PDF წიგნი (ქართული)', en: 'PDF textbook (Georgian)' }, url: 'https://gis-edu-georgia.github.io/sql-postgis-course/pdf/SQL_PostGIS_KA.pdf' },
+      { label: { ka: 'PDF წიგნი (ინგლისური)', en: 'PDF textbook (English)' }, url: 'https://gis-edu-georgia.github.io/sql-postgis-course/pdf/SQL_PostGIS_EN.pdf' },
+      { label: { ka: 'საბეჭდი ვერსია (ქართული)', en: 'Print edition (Georgian)' }, url: 'https://gis-edu-georgia.github.io/sql-postgis-course/pdf/SQL_PostGIS_KA_Print.pdf' },
+      { label: { ka: 'საბეჭდი ვერსია (ინგლისური)', en: 'Print edition (English)' }, url: 'https://gis-edu-georgia.github.io/sql-postgis-course/pdf/SQL_PostGIS_EN_Print.pdf' },
+    ],
+    format: { ka: 'სამუშაო (draft) ვერსია, თავები 1–3: ონლაინ პრეზენტაციები, PDF წიგნი და სავარჯიშოები', en: 'Draft edition, chapters 1–3: online slides, PDF textbook and exercises' },
+    materialsLanguage: { ka: 'ქართული და ინგლისური', en: 'Georgian and English' },
+    license: { ka: 'ტექსტი CC BY-SA 4.0, კოდი AGPL-3.0, მონაცემები ODbL', en: 'Text CC BY-SA 4.0, code AGPL-3.0, data ODbL' },
     requires: ['qgis-fundamentals'],
   },
   {
