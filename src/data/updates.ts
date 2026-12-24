@@ -10,6 +10,9 @@ export interface Update {
 }
 
 export const updates: Update[] = [
+  { date: '2026-12-24', link: 'courses/nsdi-inspire',
+    title: { ka: 'ახალი კურსი: NSDI და INSPIRE (დრაფტი)', en: 'New course: NSDI and INSPIRE (draft)' },
+    text: { ka: '15 თავი: კანონმდებლობა, მეტამონაცემები, ქსელური სერვისები და პრაქტიკული დავალებები.', en: '15 chapters: legislation, metadata, network services and practical assignments.' } },
   { date: '2026-12-24', link: 'courses/sql-postgis',
     title: { ka: 'ახალი კურსი: SQL და PostGIS (დრაფტი)', en: 'New course: SQL and PostGIS (draft)' },
     text: { ka: '14 თავი: SQL-ის საფუძვლებიდან სივრცულ მოთხოვნებამდე, QGIS და ბაზის ადმინისტრირება.', en: '14 chapters: from SQL basics to spatial queries, QGIS and database administration.' } },
