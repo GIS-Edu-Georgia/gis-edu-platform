@@ -40,6 +40,7 @@ const jsonLd = course.status === 'available' ? {
         <ExternalLink class="button button-primary" href={website!} locale={locale}>{t.courses.open}</ExternalLink>
         <ExternalLink class="button" href={course.repository} locale={locale}>{t.ui.repository}</ExternalLink>
         {course.book && <ExternalLink class="button" href={course.book} locale={locale}>{t.courses.download}</ExternalLink>}
+        {course.quiz && <ExternalLink class="button" href={course.quiz[locale]} locale={locale}>{t.courses.quiz}</ExternalLink>}
         {course.downloads?.map((file) => <ExternalLink class="button" href={file.url} locale={locale}>{file.label[locale]}</ExternalLink>)}
       </div>
     ) : (

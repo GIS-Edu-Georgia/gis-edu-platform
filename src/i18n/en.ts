@@ -105,6 +105,7 @@ export const en: Dictionary = {
     inPaths: 'Part of learning paths',
     open: 'Open the course',
     download: 'Book (PDF)',
+    quiz: 'Quiz',
     notYet:
       'This course is planned. There is no repository or learning website yet. If you would like to help prepare it, see the community page.',
     backToCatalog: 'Back to the catalog',
