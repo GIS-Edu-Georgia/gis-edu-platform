@@ -154,7 +154,7 @@ export const courses: Course[] = [
     repository: 'https://github.com/GIS-Edu-Georgia/sql-postgis-course',
     website: 'https://gis-edu-georgia.github.io/sql-postgis-course/',
     websiteEn: 'https://gis-edu-georgia.github.io/sql-postgis-course/en/',
-    quiz: { ka: 'https://osdoc.qgis.ge/Quiz/', en: 'https://osdoc.qgis.ge/en/Quiz/' },
+    quiz: { ka: 'https://osdoc.qgis.ge/Quiz/#sql-postgis', en: 'https://osdoc.qgis.ge/en/Quiz/#sql-postgis' },
     downloads: [
       { label: { ka: 'PDF წიგნი (ქართული)', en: 'PDF textbook (Georgian)' }, url: 'https://gis-edu-georgia.github.io/sql-postgis-course/pdf/SQL_PostGIS_KA.pdf' },
       { label: { ka: 'PDF წიგნი (ინგლისური)', en: 'PDF textbook (English)' }, url: 'https://gis-edu-georgia.github.io/sql-postgis-course/pdf/SQL_PostGIS_EN.pdf' },
@@ -184,7 +184,7 @@ export const courses: Course[] = [
     repository: 'https://github.com/GIS-Edu-Georgia/nsdi-inspire-course',
     website: 'https://gis-edu-georgia.github.io/nsdi-inspire-course/',
     websiteEn: 'https://gis-edu-georgia.github.io/nsdi-inspire-course/en/',
-    quiz: { ka: 'https://osdoc.qgis.ge/Quiz/', en: 'https://osdoc.qgis.ge/en/Quiz/' },
+    quiz: { ka: 'https://osdoc.qgis.ge/Quiz/#nsdi', en: 'https://osdoc.qgis.ge/en/Quiz/#nsdi' },
     downloads: [
       { label: { ka: 'PDF წიგნი (ქართული)', en: 'PDF textbook (Georgian)' }, url: 'https://gis-edu-georgia.github.io/nsdi-inspire-course/pdf/NSDI_INSPIRE_KA.pdf' },
       { label: { ka: 'PDF წიგნი (ინგლისური)', en: 'PDF textbook (English)' }, url: 'https://gis-edu-georgia.github.io/nsdi-inspire-course/pdf/NSDI_INSPIRE_EN.pdf' },
