@@ -160,7 +160,7 @@ export const courses: Course[] = [
     ],
     format: { ka: 'სამუშაო (draft) ვერსია, 14 თავი: ონლაინ პრეზენტაციები, PDF წიგნი და სავარჯიშოები', en: 'Draft edition, 14 chapters: online slides, PDF textbook and exercises' },
     materialsLanguage: { ka: 'ქართული და ინგლისური', en: 'Georgian and English' },
-    license: { ka: 'ტექსტი CC BY-SA 4.0, კოდი AGPL-3.0, მონაცემები ODbL', en: 'Text CC BY-SA 4.0, code AGPL-3.0, data ODbL' },
+    license: { ka: 'ტექსტი CC BY 4.0, კოდი MIT, მონაცემები ODbL', en: 'Text CC BY 4.0, code MIT, data ODbL' },
     requires: ['qgis-fundamentals'],
   },
   {
