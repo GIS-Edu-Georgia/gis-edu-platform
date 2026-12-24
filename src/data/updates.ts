@@ -12,7 +12,7 @@ export interface Update {
 export const updates: Update[] = [
   { date: '2026-12-24', link: 'courses/sql-postgis',
     title: { ka: 'ახალი კურსი: SQL და PostGIS (დრაფტი)', en: 'New course: SQL and PostGIS (draft)' },
-    text: { ka: 'პირველი სამი თავი: სამუშაო გარემო, მონაცემების ჩატვირთვა და SQL-ის საფუძვლები.', en: 'The first three chapters: the environment, loading data and SQL basics.' } },
+    text: { ka: '14 თავი: SQL-ის საფუძვლებიდან სივრცულ მოთხოვნებამდე, QGIS და ბაზის ადმინისტრირება.', en: '14 chapters: from SQL basics to spatial queries, QGIS and database administration.' } },
   { date: '2026-12-08', link: 'https://geoclass.qgis.ge/',
     title: { ka: 'GeoClass GIS-Edu-Georgia-ში', en: 'GeoClass joins GIS-Edu-Georgia' },
     text: { ka: 'გეოგრაფიის საკლასო თამაშები QR კოდით და ცოცხალი რუკით ახლა ამ ორგანიზაციის ნაწილია.', en: 'Classroom geography games with QR codes and live maps are now part of this organization.' } },
