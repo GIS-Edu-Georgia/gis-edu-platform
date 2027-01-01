@@ -18,10 +18,10 @@
     "setup:old-cpu": "node scripts/use-wasm-compiler.mjs"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.7",
-    "@fontsource-variable/jetbrains-mono": "^5.3.0",
-    "@fontsource-variable/noto-sans-georgian": "^5.3.0",
-    "astro": "^7.4.14"
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/jetbrains-mono": "^6.0.1",
+    "@fontsource-variable/noto-sans-georgian": "^6.0.1",
+    "astro": "^7.5.4"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
